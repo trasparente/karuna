@@ -1,0 +1,30 @@
+h1, h2, h3
+  @extend .fg-grey, .border-bottom
+  font-family: system-ui
+  border-style: dashed
+  // font-weight: 400
+  font-style: italic
+  font-variant: small-caps
+  padding: .1em .2em
+  &:target
+    @extend .fg
+    border-color: var(--fg)
+ul, ol
+  padding-left: 1.5em
+tt, code, kbd, samp, label
+  font-family: monospace
+  font-size: 130%
+  word-break: keep-all
+div.highlighter-rouge
+  display: table
+  padding: .3em .4em
+  border-radius: 2px
+.highlighter-rouge, .highlighter-rouge .w
+  background-color: transparent !important
+  color: var(--code) !important
+pre
+  margin: 0
+.description
+  display: block
+  @extend .fg-grey
+  font-size: small

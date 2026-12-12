@@ -1,0 +1,44 @@
+.bg
+  background-color: var(--bg) !important
+.fg
+  color: var(--fg) !important
+.fg-red
+  color: var(--red) !important
+.fg-blue
+  color: var(--blue) !important
+.fg-grey
+  color: var(--grey) !important
+.border
+  border: 1px solid var(--grey)
+  border-radius: 2px
+.border-big
+  @extend .border
+  border-width: 2px
+.border-red
+  @extend .border
+  border-color: var(--red) !important
+.border-blue
+  @extend .border
+  border-color: var(--blue) !important
+.border-fg
+  @extend .border
+  border-color: var(--fg) !important
+.border-bottom
+  @extend .border
+  border-width: 0 0 1px 0
+.border-top
+  @extend .border
+  border-width: 1px 0 0 0
+.border-dashed
+  @extend .border
+  border-style: dashed
+.disabled
+  // pointer-events: none
+  filter: saturate(0%)
+  border-color: transparent
+.success
+  @extend .fg-blue, .border-blue
+.error
+  @extend .fg-red, .border-red
+.pointer
+  cursor: pointer

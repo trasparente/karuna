@@ -1,19 +1,25 @@
 @mixin dark-scheme
-  --blue: hsl(218, 100%, 62%)
+  color-scheme: dark
   --bg: var(--black)
   --fg: var(--white)
+  --blue: hsl(218, 100%, 62%)
+  --grey: hsl(0, 0%, 50%)
+  --code: wheat
 
 @mixin light-scheme
-  --blue: hsl(240, 100%, 59.6%)
+  color-scheme: light
   --bg: var(--white)
   --fg: var(--black)
+  --blue: hsl(240, 100%, 59.6%)
+  --grey: hsl(0, 0%, 40%)
+  --code: #586e75
 
 \:root
   --white: hsl(0, 0%, 95%)
   --black: hsl(0, 0%, 5%)
   --grey: hsl(0, 0%, 50%)
   --red: hsl(12, 90%, 55%)
-  --width: 650px
+  --width: 700px
   @media (prefers-color-scheme: light)
     @include light-scheme
     .inverse

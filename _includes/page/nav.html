@@ -1,7 +1,7 @@
 <nav id='nav-top'>
 
   <!-- PAGES not in 'assets/' -->
-  {% for link in site.html_pages %}{% unless link.path contains 'assets/' %}<a class='page-link' href="{{ link.url | absolute_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}{% if link['order'] %} style='order: {{ link['order'] }}'{% endif %} title='{{ link.description }}'>{{ link.title | default: link.name }}</a>{% endunless %}{% endfor %}
+  {% assign sorted_pages = site.html_pages | sort_by: 'order' %}{% for link in sorted_pages %}{% unless link.path contains '404' %}<a class='page-link' href="{{ link.url | absolute_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}{% if link['order'] %} style='order: {{ link['order'] }}'{% endif %} title='{{ link.description }}'>{{ link.title | default: link.name }}</a>{% endunless %}{% endfor %}
 
   <!-- COLLECTIONS -->
   {% assign sorted_collections = site.collections | sort_by: 'order' %}{% for coll in sorted_collections %}{% if coll.docs.size > 0 %}{% assign srt = coll.docs[0]['sort_by'] %}{% if srt == 'date' %}{% assign d = coll.docs | sort: srt | last %}{% else %}{% assign d = coll.docs | sort: srt | first %}{% endif %}

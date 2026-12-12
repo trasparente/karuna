@@ -1,0 +1,3 @@
+<div class='checkbox-container'>
+  <input type='checkbox' id='{{ include.id }}' name='{{ include.id }}'{% if include.checked %} checked{% endif %}{% include form/attributes.html opt=include.options %}/><label for='{{ include.id }}' itemscope><span itemprop='name'>{{ include.id }}</span>{% if opt['description'] %}<br><span itemprop='description'>{{ opt['description'] | markdownify | replace: 'p>', 'span>' }}</span>{% endif %}</label>
+</div>

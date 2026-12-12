@@ -1,0 +1,48 @@
+{% assign type_array = 'hidden,text,number,date,select,checkbox,radio' | split: ',' %}{% assign text_array = 'value,slug/value,title,description,autocomplete,pattern,placeholder/title, description/title,description,value/title,description,value/title,description/title,description' %}{% assign number_array = '/minlength,maxlength/value,min,max,step//size///' %}
+{% assign checkbox_array = '/required,disabled/required,disabled/required,disabled/required,disabled,multiple/checked,required,disabled/checked,required,disabled/' %}
+<!-- FORM FIELD -->
+<div id='add-field-popover' popover>
+  <h2>Add field</h2>
+  <form id='add-field-form' class='prevent'>
+    <div>
+      <div data-input='text' data-id='name'>
+        <label for="name">name</label>
+        <input type='text' name="name" id="name" pattern="([A-Za-z]|[0-9]|_)+" required />
+        <span class='description'><code>[A-Za-z]|[0-9]|_</code></span>
+      </div>
+      <div data-input='select' data-id='type'>
+        <label for="type">type</label>
+        <select name="type" id="type" required>
+          {% for f in type_array %}<option value='{{ f }}'>{{ f | capitalize }}</option>{% endfor %}
+        </select>
+        <span class='description'>&nbsp;</span>
+      </div>
+      <div data-input="buttons">
+        <input type='submit' id='confirm' name='confirm' value='CONFIRM' />
+      </div>
+    </div>
+    <div>
+      <div id='add-field-container'></div>
+    </div>
+  </form>
+</div>
+<!-- Templates -->
+{% for type in type_array %}{% assign i = forloop.index0 %}
+<template id='field-{{ type }}'>
+  <!-- text -->
+  {% assign temporal = text_array | split: '/' %}{% assign text_current = temporal[i] | split: ',' %}
+  {% for text in text_current %}<div data-input='text' data-id='{{ text }}'>
+  <label for="{{ text }}">{{ text }}</label>{% include form/text.html id=text %}
+  </div>{% endfor %}
+  <!-- number -->
+  {% assign temporal = number_array | split: '/' %}{% assign number_current = temporal[i] | split: ',' %}
+  {% for number in number_current %}<div data-input='number' data-id='{{ number }}'>
+  <label for="{{ number }}">{{ number }}</label>{% include form/number.html id=number %}
+  </div>{% endfor %}
+  <!-- checkbox -->
+  {% assign temporal = checkbox_array | split: '/' %}{% assign checkbox_current = temporal[i] | split: ',' %}
+  {% for checkbox in checkbox_current %}<div data-input='checkbox' data-id='{{ checkbox }}'>
+  {% include form/checkbox.html id=checkbox %}
+  </div>{% endfor %}
+</template>
+{% endfor %}

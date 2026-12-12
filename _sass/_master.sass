@@ -8,6 +8,8 @@ body
   background: var(--bg)
   color: var(--fg)
   font-family: Arial, sans-serif
+  padding: 0
+  margin: 1em
   &.token
     .no-token
       display: none
@@ -17,69 +19,50 @@ body
 header, main, footer
   max-width: var(--width)
   margin: 0 auto
+  padding: 0 1em
 header
+  @extend .border
+  border-width: 0 0 2px
   min-height: 2em
   display: flex
   justify-content: space-between
   align-items: center
-h1, h2, h3
-  font-family: system-ui
-tt, code, kbd, samp
-  font-size: 140%
-  word-break: keep-all
-div.highlighter-rouge
-  display: table
-  padding: .3em .4em
-pre
-  margin: 0
-a, summary
-  color: var(--blue)
-  text-decoration: none
-  cursor: pointer
-  &:hover, &:focus
-    text-decoration: underline
+footer
+  @extend .border, .fg-grey
+  border-width: 2px 0 0
+  margin-top: 3em
+  font-size: small
+nav
+  display: flex
+  gap: 1em
+fieldset, div.highlighter-rouge
+  margin-block: .5em
 fieldset
+  @extend .border-dashed
   display: inline-block
-  border-radius: 2px
-  border: 2px solid var(--grey)
-button, input
-  // Reset
-  cursor: pointer
-  background: var(--bg)
-  color: var(--fg)
-  -webkit-appearance: none
-  appearance: none
-  font-family: inherit
-  font-size: inherit
-  line-height: inherit
-  // Style
-  padding: .3em .4em
-  border-radius: 2px
-  border: 1px solid var(--grey)
-  // Interactions
-  &:hover
-    color: var(--blue)
-// Outline
-button, a, summary, input
-  &:focus
-    border-color: transparent
-    outline-color: var(--blue)
-    outline-offset: 0px
-    outline-style: solid
-    outline-width: 1px
-label
-  display: block
-  cursor: pointer
+details
+  display: inline-block
 form
   display: flex
-  div div
-    padding: .5em
-[popover]
-  background: var(--bg)
-  color: var(--fg)
-  cursor: default
-  border-radius: 2px
-  border: 2px solid var(--grey)
-  padding: .3em .4em
-  &::backdrop
-    background: var(--bg)
+  gap: 1em
+  margin: .5em
+  > div
+    display: flex
+    flex-direction: column
+    gap: 1em
+    div:not(#fields)
+      width: 14em
+      padding: .2em
+      &[data-input='buttons']
+        display: flex
+        gap: .3em
+table
+  border-spacing: 0
+  th
+    font-weight: normal
+    font-style: italic
+  th, td
+    @extend .border-bottom
+    padding: .3em .4em
+  td
+    @extend .fg-grey

@@ -1,35 +1,28 @@
 ---
 ---
-# $('a.prevent').on 'click', (e) -> e.preventDefault()
-$('form.prevent').on 'submit', (e) -> e.preventDefault()
 doc = $ document
-body = $ body
+body = $ 'body'
 nwo = '{{ site.github.repository_nwo }}'
-token = localStorage.getItem nwo
-if token
-  body.addClass 'token'
+github_repo_url = "{{ site.github.api_url }}/repos/#{ nwo }"
+token = atob localStorage.getItem nwo
+if token isnt atob(null) then body.addClass 'token'
 
-# Token save
-doc.on 'submit', '#token-popover', (e) ->
-  e.preventDefault()
-  token = $('#token-value').val()
-  $.get
-    url: '{{ site.github.api_url }}/user'
-    headers: { 'Authorization': "token #{ token }" }
-    success: (user) ->
-      localStorage.setItem nwo, token
-      body.addClass 'token'
-      toast 'Token stored'
-      return
-    error: (request) ->
-      if request.status is 401
-        toast 'Token refused 401'
-      return
-  $('#token-popover')[0].hidePopover()
-  return
+# $('a.prevent').on 'click', (e) -> e.preventDefault()
+doc.on 'submit', 'form.prevent', (e) -> e.preventDefault()
 
-# TOAST
-toast = (string) ->
-  $('#toast-container').append($('<div/>',{ text: string }))
-  return
-# localStorage.removeItem nwo
+# AJAX PREFILTER
+# Handle options before request
+$.ajaxPrefilter (options, ajaxOptions, request) ->
+  options.cache = false
+  if options.url.startsWith '{{ site.github.api_url }}'
+    request.setRequestHeader 'Accept', 'application/vnd.github.v3+json'
+    # Add GitHub token
+    # if localStorage.getItem nwo
+    #   request.setRequestHeader 'Authorization', "token #{local.get 'token'}"
+  return # ajaxPrefilter
+
+{% include scripts/token.coffee %}
+{% include scripts/popover.coffee %}
+{% include scripts/time.coffee %}
+{% include scripts/form/basic.coffee %}
+{% include scripts/form/create.coffee %}

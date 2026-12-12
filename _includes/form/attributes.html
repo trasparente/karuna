@@ -1,0 +1,4 @@
+{%- assign values = include.opt -%}
+{%- assign specify = 'value,slug,autocomplete,min,max,step,pattern,size,placeholder' | split: ',' -%}
+{%- assign identity = 'required,multiple,disabled,checked' | split: ',' -%}
+{% for a in values %}{% if specify contains a[0] %} {{ a[0] }}='{% if a[1] == 'today' %}{{ site.time | date: '%F' }}{% else %}{{ a[1] }}{% endif %}'{% endif %}{% if identity contains a[0] %} {{ a[0] }}{% endif %}{% endfor %}

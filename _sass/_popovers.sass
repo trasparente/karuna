@@ -1,0 +1,26 @@
+[popover]
+  @extend .bg, .fg, .border-dashed
+  cursor: default
+  padding: .5em
+  &::backdrop
+    background: var(--bg)
+  h1, h2, h3
+    &:first-child
+      margin-top: 0
+#add-field-popover
+  margin-top: 2em
+  overflow-y: scroll
+#toast-container
+  display: flex
+  flex-direction: column
+  gap: .5em
+  position: fixed
+  bottom: 0
+  left: 0
+  margin: 1em
+  div
+    @extend .inverse, .bg, .fg, .pointer
+    padding: 1em
+    border: 1px solid transparent
+    &:hover
+      background: var(--grey)

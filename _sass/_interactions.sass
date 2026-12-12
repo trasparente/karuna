@@ -1,0 +1,94 @@
+a, summary
+  @extend .pointer
+  color: var(--blue)
+  text-decoration: none
+  &:hover
+    text-decoration: underline
+  &:active:hover
+    @extend .fg
+nav a, footer a
+  &, &[aria-current="page"]
+    &:hover
+      text-decoration: none
+      @extend .fg
+  &[aria-current="page"]
+    @extend .fg
+  &:hover:active
+    @extend .fg-red
+#nav-top a
+  font-weight: bold
+  font-style: italic
+  font-variant: small-caps
+summary
+  &:focus:not(:hover)
+    text-decoration: none
+button, input, output, textarea, select
+  // Reset
+  @extend .pointer, .bg, .fg, .border
+  -webkit-appearance: none
+  appearance: none
+  font-family: inherit
+  font-size: inherit
+  line-height: inherit
+  outline: none
+  // Style
+  margin: .2em 0
+  padding: .3em .4em
+  // Interactions
+  &:hover, &:focus
+    @extend .border-fg
+select
+  appearance: menulist
+  -webkit-appearance: menulist
+input[type='reset']
+  border-color: transparent
+// Outline
+input:not([type='submit'], [type='reset'], [type='button'])
+  // &:focus
+  //   @extend .border-blue
+  &:not(:valid,:focus)
+    @extend .border-red
+    &:hover
+      @extend .border-fg
+button,
+input:is([type='submit'], [type='reset'], [type='button'])
+  @extend .fg-blue
+  &:hover
+    @extend .fg
+  &:hover:active
+    @extend .fg-blue, .border-blue
+input[type='checkbox']
+  display: none
+  & + label[itemscope]
+    @extend .fg-grey
+  &:hover + label[itemscope],
+  & + label[itemscope]:hover
+    @extend .fg
+  &:checked + label[itemscope]
+    @extend .fg-blue
+form:not(:valid)
+  input:is([type='submit'], [type='reset'], [type='button'])
+    @extend .disabled
+#counter
+  max-width: 2em !important
+  border-color: transparent
+  appearance: textfield
+  -moz-appearance: textfield
+  pointer-events: none
+#fields
+  display: flex
+  flex-direction: column
+  gap: .5em
+  [data-input]
+    @extend .border
+    padding: .4em
+    cursor: pointer
+    &:hover
+      @extend .border-fg
+label
+  display: block
+  @extend .pointer
+time
+  @extend .border-bottom
+  cursor: default
+  border-style: dotted
