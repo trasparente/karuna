@@ -2,12 +2,18 @@
   background-color: var(--bg) !important
 .fg
   color: var(--fg) !important
+.inverse
+  @extend .fg, .bg
 .fg-red
   color: var(--red) !important
 .fg-blue
   color: var(--blue) !important
 .fg-grey
   color: var(--grey) !important
+.fat
+  font-weight: bold
+  font-style: italic
+  font-variant: small-caps
 .border
   border: 1px solid var(--grey)
   border-radius: 2px
@@ -32,6 +38,9 @@
 .border-dashed
   @extend .border
   border-style: dashed
+.border-transparent
+  @extend .border
+  border-color: transparent
 .disabled
   // pointer-events: none
   filter: saturate(0%)

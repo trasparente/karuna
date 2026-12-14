@@ -15,10 +15,8 @@ nav a, footer a
     @extend .fg
   &:hover:active
     @extend .fg-red
-#nav-top a
-  font-weight: bold
-  font-style: italic
-  font-variant: small-caps
+  &.page-link
+    @extend .fat
 summary
   &:focus:not(:hover)
     text-decoration: none
@@ -37,6 +35,8 @@ button, input, output, textarea, select
   // Interactions
   &:hover, &:focus
     @extend .border-fg
+select, textarea, input:is([type='text'], [type='number'], [type='date'])
+  width: 12em
 select
   appearance: menulist
   -webkit-appearance: menulist

@@ -1,15 +1,19 @@
 html
+  background: var(--bg)
   overflow-y: scroll
   scroll-behavior: smooth
   scrollbar-color: var(--grey) var(--bg)
   &:has(:popover-open)
     overflow: clip
 body
-  background: var(--bg)
   color: var(--fg)
   font-family: Arial, sans-serif
-  padding: 0
-  margin: 1em
+  // padding: .3em .5em
+  border-radius: 2px
+  margin: 0
+  height: 100vh
+  display: flex
+  flex-direction: column
   &.token
     .no-token
       display: none
@@ -17,20 +21,25 @@ body
     .token
       display: none
 header, main, footer
+  background: var(--bg)
+  width: 100%
   max-width: var(--width)
   margin: 0 auto
-  padding: 0 1em
+  padding: .3em .5em
 header
   @extend .border
   border-width: 0 0 2px
   min-height: 2em
+  margin-top: 1em
   display: flex
   justify-content: space-between
   align-items: center
+main
+  flex-grow: 1
 footer
   @extend .border, .fg-grey
   border-width: 2px 0 0
-  margin-top: 3em
+  margin-bottom: 1em
   font-size: small
 nav
   display: flex
@@ -40,6 +49,8 @@ fieldset, div.highlighter-rouge
 fieldset
   @extend .border-dashed
   display: inline-block
+  legend
+    @extend .fat, .fg-grey
 details
   display: inline-block
 form
@@ -66,3 +77,10 @@ table
     padding: .3em .4em
   td
     @extend .fg-grey
+blockquote
+  @extend .border
+  border-width: 0 0 0 3px
+  margin: 1em 0
+  padding: .1em 1em
+  &[role='alert']
+    border-color: var(--red)

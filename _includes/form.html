@@ -1,0 +1,57 @@
+{% capture Workspace %}
+  {% comment %}
+  Parameters
+    * form  (liquid object): fields as parameters
+  Optionals
+    * id    (string): form id, panel trigger
+    * class (string): form classes
+    * title (string): fieldset legend
+  {% endcomment %}
+  {% capture newline %}
+  {% endcapture %}
+  {% assign newline = newline | rstrip %}
+  {% capture warning %}{% endcapture %}
+  {% capture output %}{% endcapture %}
+  {% capture panel %}{% endcapture %}
+  {% capture popover %}{% endcapture %}
+  {% assign csv = include.csv %}
+  {% assign form = include.form %}
+  {% assign form_id = include.id %}
+  {% assign form_id_title = form_id | default: csv | default: 'Form' | replace: '-', ' ' | capitalize %}
+  {% assign title = include.title | default: form_id_title %}
+  {% if form == nil and form_id != 'create-form' %}{% capture warning %}> Required parameter: `form`
+{:role="alert"}{% endcapture %}{% else %}
+  {% capture fieldset_open %}<fieldset><legend>{{ title }}</legend>{% endcapture %}
+  {% capture form_open %}<form class='{{ 'prevent reset ' | append: include.class | strip }}' id='{{ form_id }}'{% if csv %} data-csv='{{ csv }}'{% endif %}>{% endcapture %}
+  {% capture div_main %}<div>{% endcapture %}
+  {% capture output %}{{ fieldset_open }}{{ form_open }}{{ div_main }}{% endcapture %}
+  {% comment %}
+    LOOP
+  {% endcomment %}
+  {% for field in form %}
+    {% assign id = field | first %}
+    {% assign options = field | last %}
+    {% comment %} shorthand `field: type` {% endcomment %}
+    {% assign type = options.type | default: field.last %}
+    {% if type %}
+      {% capture div %}<div data-input='{{ type }}' data-id='{{ id }}'>{% unless ['hidden', 'checkbox', 'radio'] contains type %}<label for='{{ id }}'>{{ options.title | default: id }}</label>{% endunless %}{% assign field_url = 'form/' | append: type | append: '.html' %}{% include {{ field_url }} id=id options=options %}{% if options.description %}<span class='description'>{{ options.description | newline_to_br | markdownify | replace: 'p>','span>' }}</span>{% endif %}</div>{% endcapture %}
+      {% capture output %}{{ output }}{{ div }}{% endcapture %}
+  {% endif %}{% endfor %}
+  {% if form_id == 'create-form' %}{% capture output %}{{ output }}{% include form/file_url.html %}{% endcapture %}{% endif %}
+  {% capture buttons %}{% include form/buttons.html %}{% endcapture %}
+  {% if form_id == 'create-form' %}
+    {% capture panel %}
+    <!-- Panel -->
+    <div>
+      <div data-input>
+        <label for="create-form-button">Add field</label>
+        <button type='button' id='add-field-button' form='create-form' popovertarget='add-field-popover' title='Add field'>SELECT</button>
+        <input type="number" name="counter" id="counter" min='1' value='0' />
+      </div>
+      <div id='fields'></div>
+    </div>{% endcapture %}
+    {% capture popover %}{% include form/add-field.html %}{% endcapture %}
+  {% endif %}
+  {% capture output %}{{ output }}{{ buttons }}</div>{{ panel }}</form></fieldset>{{ popover }}{% endcapture %}
+  {% endif %}
+{% endcapture %}{% assign Workspace = '' %}{{ warning | markdownify }}{{ output }}

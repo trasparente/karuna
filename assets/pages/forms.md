@@ -1,19 +1,21 @@
 ---
 permalink: forms
 order: 2
-form:
-  file_url:
+ff:
+  nino:
     type: text
-    description: |
-      File URL inside `_data`
-      Extensions `json`,`yml`,`yaml`
-    pattern: "[\\w\\/]+\\.(json|yml|yaml)"
-    required: true
+    required: 'on'
+  sd:
+    type: date
+    title: Tit
+    description: desc
 ---
 # Forms
 
 ```liquid
-{% raw %}{% include form/form.html id='create-form' %}{% endraw %}
+{% raw %}{% include form/create.html %}{% endraw %}
 ```
 
-{% include form/form.html id='create-form' %}
+{% include form/create.html %}
+{% include form.html form=site.data.form.practice csv='practice' %}
+{% include form.html form=page.ff %}

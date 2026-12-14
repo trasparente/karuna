@@ -1,10 +1,11 @@
 # TOAST close and open
 # toast(@string, @class)
-doc.on 'click', '#toast-container div', (e) -> $(e.target).remove()
-toast = (string, classi = '') ->
+@toast = (string, classi = '') ->
   div = $ '<div/>', {text: string, class: classi}
   $('#toast-container').append div
   return
+# Close toast
+doc.on 'click', '#toast-container div', (e) -> $(e.target).remove()
 
 # Link open Popover
 # popovertarget='id'

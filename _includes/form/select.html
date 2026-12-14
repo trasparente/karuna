@@ -1,0 +1,2 @@
+<select id='{{ include.id }}' name='{{ include.id }}'{% include form/attributes.html opt=include.options %}>{% if include.options.csv %}{% assign list = site.data[include.options.csv] %}{% for el in list %}<option value='{{ el.value }}'>{{ el.name }}</option>{% endfor %}{% endif %}
+</select>

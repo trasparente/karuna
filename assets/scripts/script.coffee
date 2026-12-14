@@ -7,7 +7,6 @@ github_repo_url = "{{ site.github.api_url }}/repos/#{ nwo }"
 token = atob localStorage.getItem nwo
 if token isnt atob(null) then body.addClass 'token'
 
-# $('a.prevent').on 'click', (e) -> e.preventDefault()
 doc.on 'submit', 'form.prevent', (e) -> e.preventDefault()
 
 # AJAX PREFILTER
@@ -26,3 +25,4 @@ $.ajaxPrefilter (options, ajaxOptions, request) ->
 {% include scripts/time.coffee %}
 {% include scripts/form/basic.coffee %}
 {% include scripts/form/create.coffee %}
+{% include scripts/form/csv.coffee %}

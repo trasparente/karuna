@@ -11,6 +11,7 @@ $('form').each ->
   # SUBMIT
   form.on 'submit', ->
     form.addClass 'submit'
+      .removeClass 'reset'
     $(':input', form).blur()
     console.log form_to_object form
     return # End Submit
@@ -59,10 +60,15 @@ checkFile = (file_url, out) -> $.get
       saveFile file_url, out
     return # End 404
   success: (data) ->
-    saveFile file_url, out, {sha: data.sha}
+    saveFile file_url, out, data
     return # End Overwrite
 
-saveFile = (file_url, file, sha) -> $.ajax
+saveFile = (file_url, file, data) ->
+  sha = if data then {'sha': data.sha} else null
+  console.log file_url, file, sha
+  return
+
+saveFile1 = (file_url, file, sha) -> $.ajax
   url: contents_url file_url
   method: 'PUT'
   data: JSON.stringify $.extend {
