@@ -63,18 +63,18 @@ checkFile = (file_url, out) -> $.get
     saveFile file_url, out, data
     return # End Overwrite
 
-saveFile = (file_url, file, data) ->
-  sha = if data then {'sha': data.sha} else null
-  console.log file_url, file, sha
-  return
+# saveFile = (file_url, file, data) ->
+#   sha = if data then {'sha': data.sha} else null
+#   console.log file_url, file, sha
+#   return
 
-saveFile1 = (file_url, file, sha) -> $.ajax
+saveFile = (file_url, file, data) -> $.ajax
   url: contents_url file_url
   method: 'PUT'
   data: JSON.stringify $.extend {
     message: "Commit #{ file_url }"
     content: btoa file
-  }, sha
+  }, if data then {'sha': data.sha} else null
   success: (data) ->
     toast "Saved #{ data.content.path } by #{ data.commit.sha.slice 0, 7 }"
     form.trigger 'reset'
