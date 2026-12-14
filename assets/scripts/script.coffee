@@ -21,8 +21,8 @@ $.ajaxPrefilter (options, ajaxOptions, request) ->
   return # ajaxPrefilter
 
 {% include scripts/token.coffee %}
-{% include scripts/popover.coffee %}
 {% include scripts/time.coffee %}
+{% include scripts/popover.coffee %}
 {% include scripts/form/basic.coffee %}
 {% include scripts/form/create.coffee %}
 {% include scripts/form/csv.coffee %}

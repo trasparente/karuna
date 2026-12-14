@@ -1,5 +1,5 @@
 [popover]
-  @extend .bg, .fg, .border-dashed
+  @extend .bg, .fg, .border-dashed, .pointer
   cursor: default
   padding: .5em
   &::backdrop
@@ -22,4 +22,13 @@
     @extend .inverse, .bg, .fg, .pointer, .border-transparent
     padding: 1em
     &:hover
-      background: var(--grey)
+      opacity: .7
+    time
+      margin-left: 1em
+      display: inline-block
+      font-size: smaller
+      vertical-align: text-top
+      color: var(--grey)
+      border: none
+      min-width: 7em
+      text-align: right

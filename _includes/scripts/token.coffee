@@ -15,6 +15,8 @@ doc.on 'submit', '#token-popover form', ->
     return # get_auth
   return # token
 
+# Triggered by link onclick attribute
+# onclick="token_erase()"
 @token_erase = ->
   localStorage.removeItem nwo
   body.removeClass 'token'
