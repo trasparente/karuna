@@ -78,7 +78,6 @@ saveFile = (file_url, file, data) -> $.ajax
   }, if data then {'sha': data.sha} else null
   success: (data) ->
     toast "Saved #{ data.content.path } in #{ data.commit.sha.slice 0, 7 }", 'success'
-    form.trigger 'reset'
     html.removeClass('updated').addClass 'behind'
     # if environment isnt 'development' then do get_builds
     return # End save_file
