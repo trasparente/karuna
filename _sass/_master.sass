@@ -57,6 +57,10 @@ form
   display: flex
   gap: 1em
   margin: .5em
+  &.submit
+    div[data-input]:not([data-input='buttons']), input[type='submit']
+      @extend .disabled
+      pointer-events: none
   > div
     display: flex
     flex-direction: column
