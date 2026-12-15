@@ -1,0 +1,9 @@
+value:
+  type: text
+  required: 'on'
+title:
+  type: text
+color:
+  type: color
+variant:
+  type: text
