@@ -8,7 +8,6 @@ doc.on 'submit', '#token-popover form', ->
       if repo.permissions.admin
         localStorage.setItem nwo, btoa token
         body.addClass 'token'
-        console.log repo.permissions
         toast 'Token stored', 'success'
       else toast 'Token insufficient'
       return # get_repo

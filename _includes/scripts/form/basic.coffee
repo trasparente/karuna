@@ -70,6 +70,7 @@ checkFile = (file_url, out) -> $.get
 
 saveFile = (file_url, file, data) -> $.ajax
   url: contents_url file_url
+  headers: { 'Authorization': "token #{ token }" }
   method: 'PUT'
   data: JSON.stringify $.extend {
     message: "Commit #{ file_url }"
@@ -82,5 +83,5 @@ saveFile = (file_url, file, data) -> $.ajax
     # if environment isnt 'development' then do get_builds
     return # End save_file
   error: (request, status , error) ->
-    toast "Error #{ request.status } #{ error }", 'error'
+    toast "Error #{ request.status } #{ request.message }", 'error'
     return
