@@ -26,7 +26,7 @@ doc.on 'submit', '#token-popover form', ->
 # GitHub auth, personal (@token)
 get_auth = (token) -> $.get
   url: '{{ site.github.api_url }}/user'
-  headers: { 'Authorization': "token #{ token }" }
+  # headers: { 'Authorization': "token #{ token }" }
   success: (user) -> toast 'Token valid'
   error: (request) ->
     if request.status is 401
@@ -38,4 +38,4 @@ get_auth = (token) -> $.get
 # (@user, @token)
 get_repo = (user, token) -> $.get
   url: github_repo_url
-  headers: { 'Authorization': "token #{ token }" }
+  # headers: { 'Authorization': "token #{ token }" }

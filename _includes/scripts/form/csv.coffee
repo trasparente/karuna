@@ -11,6 +11,7 @@ $('form[data-csv]').on 'submit', ->
 
 csvFile = (file_url, file, header, row) -> $.get
   url: contents_url file_url
+  # headers: { 'Authorization': "token #{ token }" }
   # arguments: Object, 'error', 'Not Found'
   error: (request, status , error) ->
     if request.status is 404

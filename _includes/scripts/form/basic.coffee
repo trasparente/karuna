@@ -70,7 +70,7 @@ checkFile = (file_url, out) -> $.get
 
 saveFile = (file_url, file, data) -> $.ajax
   url: contents_url file_url
-  headers: { 'Authorization': "token #{ token }" }
+  # headers: { 'Authorization': "token #{ token }" }
   method: 'PUT'
   data: JSON.stringify $.extend {
     message: "Commit #{ file_url }"
