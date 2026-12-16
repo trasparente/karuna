@@ -12,7 +12,6 @@ if token isnt atob(null)
   body.addClass 'token'
 else token = null
 
-
 # AJAX PREFILTER
 # Handle options before request
 $.ajaxPrefilter (options, ajaxOptions, request) ->

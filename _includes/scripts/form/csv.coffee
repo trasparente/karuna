@@ -1,7 +1,7 @@
 $('form[data-csv]').on 'submit', ->
   form = $ @
   csv = form.attr 'data-csv'
-  csv_url = if csv.endsWith '.csv' then csv else "#{csv}.csv"
+  csv_url = '_data/' + if csv.endsWith '.csv' then csv else "#{csv}.csv"
   serialized = form.serializeArray()
   header = serialized.map((i) -> i.name).join ','
   row = serialized.map((i) -> i.value).join ','
