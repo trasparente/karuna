@@ -81,7 +81,7 @@ if f_1.length and f_2.length then do ->
   # Submit
   f_1.on 'submit', ->
     $('#counter', f_1).trigger 'input'
-    file_url = $('#file_url', f_1).val()
+    file_url = '_data/' + $('#file_url', f_1).val()
     content = {}
     # Assemble object
     $('#fields [data-input]', f_1).each ->
@@ -91,7 +91,7 @@ if f_1.length and f_2.length then do ->
     # Encode json/yaml
     unless file_url.endsWith '.json'
       content = jsyaml.dump content
-    checkFile('_data/' + file_url)
+    checkFile(file_url)
       .done (data) -> saveFile file_url, content, data
       .fail (request) -> if request.status is 404 then saveFile file_url, content
     return
@@ -128,7 +128,7 @@ if f_1.length and f_2.length then do ->
     serie = f_2.serialize().split('&').filter (e) ->
       split = e.split '='
       if split[1] and split[0] != 'name'
-        attributes[split[0]] = split[1]
+        attributes[split[0]] = "#{ split[1] }"
         partial.push e.replace '=', ': '
       return split[1]
     createField id, attributes
@@ -140,7 +140,7 @@ if f_1.length and f_2.length then do ->
   createField = (id, attributes) ->
     partial = []
     for prop, val of attributes
-      partial.push "#{prop}: #{val}"
+      partial.push "#{ prop }: '#{ val }'"
     # Prepare elements
     span = $ "<span class='description'>#{ partial.join ', ' }</span>"
     label = $ "<label for='#{ id }'>#{ id }</label>"

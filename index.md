@@ -56,7 +56,7 @@ You may be using [Markdown Live Preview](https://markdownlivepreview.com/).
 
 ## Images
 
-![This is an alt text.](/assets/images/favicon/favicon-16x16.png "This is a sample image.")
+![This is an alt text.]({{ '/assets/images/favicon/favicon-16x16.png' | absolute_url }} "This is a sample image.")
 
 ## Blockquotes
 

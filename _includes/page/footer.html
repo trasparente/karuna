@@ -3,4 +3,5 @@
 - Commit [{{ site.github.build_revision | slice: 0, 7 }}]({{ site.github.repository_url }}/commits/{{ repo | map: "default_branch" | first }}) {% assign pushed_at = repo | map: "pushed_at" | first %}<time datetime='{{ pushed_at | date_to_xmlschema }}'>{{ pushed_at | date_to_rfc822 }}</time>
 - [Repository]({{ site.github.repository_url }}) {% assign created_at = repo | map: "created_at" | first %}created <time datetime='{{ created_at | date_to_xmlschema }}'>{{ created_at | date_to_rfc822 }}</time>{% if site.remote_theme %}
 - Use <code>remote-theme</code> <a href='https://github.com/{{ site.remote_theme | split: "@" | first }}'>{{ site.remote_theme | split: "@" | first }}</a>{% endif %}
-- Page [code]({{ site.github.repository_url }}/blob/{{ repo | map: "default_branch" | first }}/{{ page.path }}){% endcapture %}<footer>{{ footer | markdownify }}</footer>
+- Page [code]({{ site.github.repository_url }}/blob/{{ repo | map: "default_branch" | first }}/{{ page.path }})
+- [Top](#top){% endcapture %}<footer>{{ footer | markdownify }}</footer>

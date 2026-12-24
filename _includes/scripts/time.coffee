@@ -28,7 +28,7 @@ time_relative = (el) ->
   if +date > +new Date then output.unshift 'in'
   else output.push 'ago'
   if 'now' in output then output = ['now']
-  el.attr 'title', el.text()
+  el.attr 'title', date.toLocaleString 'se'
   el.text output.join ' '
   return
 

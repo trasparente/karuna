@@ -7,6 +7,8 @@ $('form').each ->
     form.addClass 'reset'
       .removeClass 'submit file-found'
     $(':input', form).blur()
+    # Default date to today
+    $('input[type=date][value=today]', form).attr 'value', (new Date()).toLocaleDateString 'sv'
     return # End reset
   # SUBMIT
   form.on 'submit', ->
@@ -22,10 +24,6 @@ $('form').each ->
   # Try preventing autofill
   form.trigger 'reset'
   return # End Forms
-
-# Default date to today
-$('form input[type=date][value=today]').val (new Date()).toLocaleDateString 'sv'
-
 
 # Form to object
 form_to_object = (form) ->
@@ -67,7 +65,7 @@ checkFile = (file_url) -> $.get
   #   saveFile file_url, content, data
   #   return # End Overwrite
 
-saveFile = (file_url, content, data) -> $.ajax
+saveFile1 = (file_url, content, data) -> $.ajax
   url: contents_url file_url
   # headers: { 'Authorization': "token #{ token }" }
   method: 'PUT'

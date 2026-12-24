@@ -1,3 +1,9 @@
+# Token bootstrap
+token = atob localStorage.getItem nwo
+if token isnt atob(null)
+  body.addClass 'token'
+else token = null
+
 doc.on 'submit', '#token-popover form', ->
   token = $('#token-value').val()
   $('#token-popover')[0].hidePopover()

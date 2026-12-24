@@ -1,7 +1,0 @@
-date:
-  type: date
-  value: today
-  required: 'on'
-serie:
-  type: select
-  csv: tables%2Fserie

@@ -1,10 +1,9 @@
-<select id='{{ include.id }}' name='{{ include.id }}'{% include form/attributes.html opt=include.options %}>
 {% if include.options.csv %}
-    {% assign chunks = include.options.csv | split: '/' %}
-    {% assign data = site.data %}
-    {% for c in chunks %}{% assign data = data[c] %}{% endfor %}
-    {% if data %}{% for el in data %}<option value='{{ el["value"] }}'>{{ el["title"] }}</option>{% endfor %}
-    {% else %}<option value="" disabled selected hidden>Error csv</option>
-    {% endif %}
-  {% endif %}
-</select>
+  {%- assign chunks = include.options.csv | split: '/' -%}
+  {%- assign data = site.data -%}
+  {% for c in chunks %}{% assign data = data[c] %}{% endfor %}
+{% endif %}
+{% assign options = '' %}
+{% if data %}{% for el in data %}{% capture options %}{{ options }}<option value='{{ el["value"] }}'>{{ el["title"] }}</option>{% endcapture %}{% endfor %}
+{% endif %}
+<select id='{{ include.id }}' name='{{ include.id }}'{% include form/attributes.html opt=include.options %}{% unless data %} required{% endunless %}>{{ options }}</select>
