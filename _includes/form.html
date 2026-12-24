@@ -34,8 +34,10 @@
     {% comment %} shorthand `field: type` {% endcomment %}
     {% assign type = options.type | default: field.last %}
     {% if type %}
-      {% capture div %}<div data-input='{{ type }}' data-id='{{ id }}'>{% unless ['hidden', 'checkbox', 'radio'] contains type %}<label for='{{ id }}'>{{ options.title | default: id }}</label>{% endunless %}{% assign field_url = 'form/' | append: type | append: '.html' %}{% include {{ field_url }} id=id options=options %}{% if options.description %}<span class='description'>{{ options.description | newline_to_br | markdownify | replace: 'p>','span>' }}</span>{% endif %}</div>{% endcapture %}
-      {% capture output %}{{ output }}{{ div }}{% endcapture %}
+      {% capture div %}<div data-input='{{ type }}' data-id='{{ id }}'>{% unless ['hidden', 'checkbox', 'radio'] contains type %}<label for='{{ id }}'>{{ options.title | default: id }}</label>{% endunless %}{% assign field_url = 'form/' | append: type | append: '.html' %}{% include {{ field_url }} id=id options=options %}
+      {% if options.description %}<span class='description'>{{ options.description | newline_to_br | markdownify | replace: 'p>','span>' }}</span>{% endif %}</div>{% endcapture %}
+      {% capture output %}{{ output }}
+      {{ div }}{% endcapture %}
   {% endif %}{% endfor %}
   {% if form_id == 'create-form' %}{% capture output %}{{ output }}{% include form/file_url.html %}{% endcapture %}{% endif %}
   {% capture buttons %}{% include form/buttons.html %}{% endcapture %}

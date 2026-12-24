@@ -13,7 +13,8 @@
       <div data-input='select' data-id='type'>
         <label for="type">type</label>
         <select name="type" id="type" required>
-          {% for f in type_array %}<option value='{{ f }}'>{{ f | capitalize }}</option>{% endfor %}
+          {% for f in type_array %}<option value='{{ f }}'>{{ f | capitalize }}</option>
+          {% endfor %}
         </select>
         <span class='description'>&nbsp;</span>
       </div>

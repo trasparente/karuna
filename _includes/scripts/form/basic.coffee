@@ -5,7 +5,7 @@ $('form').each ->
   # RESET
   form.on 'reset', ->
     form.addClass 'reset'
-      .removeClass 'submit'
+      .removeClass 'submit file-found'
     $(':input', form).blur()
     return # End reset
   # SUBMIT
@@ -13,15 +13,19 @@ $('form').each ->
     form.addClass 'submit'
       .removeClass 'reset'
     $(':input', form).blur()
-    console.log form_to_object form
+    console.log "Submitted #{ form.attr 'id' }", form_to_object form
     return # End Submit
   # CHANGE
-  form.on 'change', ->
+  form.on 'change input', ->
     form.removeClass 'submit reset'
     return # End Submit
-  # Prevent session caching
+  # Try preventing autofill
   form.trigger 'reset'
   return # End Forms
+
+# Default date to today
+$('form input[type=date][value=today]').val (new Date()).toLocaleDateString 'sv'
+
 
 # Form to object
 form_to_object = (form) ->
@@ -52,29 +56,24 @@ contents_url = (file_url) -> "#{ github_repo_url }/contents/#{ file_url }"
 
 # checkFile
 # -------------------------
-checkFile = (file_url, out) -> $.get
+checkFile = (file_url) -> $.get
   url: contents_url file_url
   # arguments: Object, 'error', 'Not Found'
-  error: (request, status , error) ->
-    if request.status is 404
-      saveFile file_url, out
-    return # End 404
-  success: (data) ->
-    saveFile file_url, out, data
-    return # End Overwrite
+  # error: (request, status , error) ->
+  #   if request.status is 404
+  #     saveFile file_url, content
+  #   return # End 404
+  # success: (data) ->
+  #   saveFile file_url, content, data
+  #   return # End Overwrite
 
-# saveFile = (file_url, file, data) ->
-#   sha = if data then {'sha': data.sha} else null
-#   console.log file_url, file, sha
-#   return
-
-saveFile = (file_url, file, data) -> $.ajax
+saveFile = (file_url, content, data) -> $.ajax
   url: contents_url file_url
   # headers: { 'Authorization': "token #{ token }" }
   method: 'PUT'
   data: JSON.stringify $.extend {
     message: "Commit #{ file_url }"
-    content: btoa file
+    content: btoa content
   }, if data then {'sha': data.sha} else null
   success: (data) ->
     toast "Saved #{ data.content.path } in #{ data.commit.sha.slice 0, 7 }", 'success'

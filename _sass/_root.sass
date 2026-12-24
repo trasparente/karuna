@@ -1,3 +1,4 @@
+$width: 700px
 @mixin dark-scheme
   color-scheme: dark
   --bg: var(--black)
@@ -10,15 +11,15 @@
   --bg: var(--white)
   --fg: var(--black)
   --blue: hsl(240, 100%, 59.6%)
-  --grey: hsl(0, 0%, 40%)
+  --grey: hsl(0, 0%, 60%)
   --code: #586e75
 
 \:root
-  --white: hsl(0, 0%, 95%)
+  --white: hsl(0, 0%, 96%)
   --black: hsl(0, 0%, 5%)
-  --grey: hsl(0, 0%, 50%)
+  --grey: hsl(0, 0%, 45%)
   --red: hsl(12, 90%, 55%)
-  --width: 700px
+  --width: #{$width}
   @media (prefers-color-scheme: light)
     @include light-scheme
     .inverse

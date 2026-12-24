@@ -41,7 +41,7 @@ select, textarea, input:is([type='text'], [type='number'], [type='date'])
 select
   appearance: menulist
   -webkit-appearance: menulist
-input[type='reset']
+input:is([type='reset'], [name='load-file'])
   border-color: transparent
 // Outline
 input:not([type='submit'], [type='reset'], [type='button'])
@@ -73,7 +73,7 @@ input[type='checkbox']
   &:checked + label[itemscope]
     @extend .fg-blue
 form:not(:valid)
-  input:is([type='submit'], [type='reset'], [type='button'])
+  input:is([type='submit'], [type='reset'])
     @extend .disabled
 #counter
   max-width: 2em !important
@@ -95,6 +95,6 @@ label
   display: block
   @extend .pointer
 time
-  @extend .border-bottom
+  @extend .border-dashed
+  border-width: 0 0 2px 0
   cursor: default
-  border-style: dotted
