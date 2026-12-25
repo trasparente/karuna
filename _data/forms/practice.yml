@@ -4,4 +4,4 @@ date:
   required: 'on'
 serie:
   type: select
-  csv: serie
+  csv: tables/serie
