@@ -110,6 +110,7 @@ if f_1.length and f_2.length then do ->
   f_2.on 'input', 'select#type', (e) ->
     type = $(e.target).val()
     template = $ $("#field-#{type}").clone().prop 'content'
+    # Populate fields
     for p of edit
       found = $ "##{p}", template
       if found.length
@@ -128,7 +129,7 @@ if f_1.length and f_2.length then do ->
     serie = f_2.serialize().split('&').filter (e) ->
       split = e.split '='
       if split[1] and split[0] != 'name'
-        attributes[split[0]] = "#{ split[1] }"
+        attributes[split[0]] = decodeURIComponent String split[1]
         partial.push e.replace '=', ': '
       return split[1]
     createField id, attributes
@@ -140,7 +141,7 @@ if f_1.length and f_2.length then do ->
   createField = (id, attributes) ->
     partial = []
     for prop, val of attributes
-      partial.push "#{ prop }: '#{ val }'"
+      partial.push "#{ prop }: #{ val }"
     # Prepare elements
     span = $ "<span class='description'>#{ partial.join ', ' }</span>"
     label = $ "<label for='#{ id }'>#{ id }</label>"

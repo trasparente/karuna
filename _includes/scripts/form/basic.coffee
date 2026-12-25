@@ -65,7 +65,7 @@ checkFile = (file_url) -> $.get
   #   saveFile file_url, content, data
   #   return # End Overwrite
 
-saveFile1 = (file_url, content, data) -> $.ajax
+saveFile = (file_url, content, data) -> $.ajax
   url: contents_url file_url
   # headers: { 'Authorization': "token #{ token }" }
   method: 'PUT'
