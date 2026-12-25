@@ -1,0 +1,78 @@
+{% capture Workspace %}
+  {% comment %}
+  Parameters
+    * csv   (path string): file url in _data
+  Optionals
+    * form      (string): liquid schema form
+    * title     (string): fieldset legend
+    * caption   (string): bottom caption
+    * class     (string): table classes
+    * sort      (string): header name
+    * category  (string): filter rows
+    * limit     (number): rows limit
+  {% endcomment %}
+  {% capture newline %}
+  {% endcapture %}
+  {% assign newline = newline | rstrip %}
+  {% capture warning %}{% endcapture %}
+  {% assign title = include.title | default: include.csv | capitalize %}
+  {% capture tab %}{% endcapture %}
+  {% capture add %}{% endcapture %}
+
+  {% comment %} Read data {% endcomment %}
+  {% if include.csv %}
+    {% assign chunks = include.csv | split: '/' %}
+    {% assign data = site.data %}
+    {% for c in chunks %}{% assign data = data[c] %}{% endfor %}
+  {% endif %}
+
+  {% capture fieldset_open %}<fieldset><legend>{{ title }}</legend>{% endcapture %}
+
+  {% comment %} Prepare head {% endcomment %}
+  {% capture head %}<table {% if include.class %} class='{{ include.class }}'{% endif %}{% if include.sort %} data-sort='{{ include.sort }}'{% endif %}{% if include.limit %} data-limit='{{ include.limit }}'{% endif %}{% if include.category %} data-category='{{ include.category }}'{% endif %}>
+  {% if include.caption %}<caption>{{ include.caption | markdownify | replace: 'p>', 'span>' }}</caption>{% endif %}
+  <thead>
+    <tr>
+      {% for header in data.first %}<th>{{ header[0] }}</th>
+      {% endfor %}</tr>
+  </thead>
+  <tbody>{% endcapture %}
+
+  {% comment %} Loop rows {% endcomment %}
+  {% capture rows %}{% endcapture %}
+  {% for row in data %}
+    {% if include.category contains row.category or include.category == nil %}
+    {% capture rows %}{{ rows }}
+    <tr data-row='{{ forloop.index }}'>{% endcapture %}
+    {% for cell in row %}
+      {% assign type = include.form | map: cell[0] | map: 'type' | first %}
+      {% capture rows %}{{ rows }}
+      <td {% if type %}data-type='{{ type }}' {% endif %}data-header='{{ cell[0] }}' data-value='{{ cell[1] }}'>{% if cell[0] == "date" or cell[0] == "time" %}
+        <time datetime="{{ cell[1] | date_to_rfc822 }}" data-sort='{{ cell[1] | date: "%s" }}'>{{ cell[1] }}</time>{% elsif type == 'color' %}<div class='color-box' style='background: {{ cell[1] }}'></div>{% else %}{{ cell[1] }}{% endif %}</td>{% endcapture %}
+    {% endfor %}
+    {% capture rows %}{{ rows }}
+    </tr>{% endcapture %}
+    {% endif %}
+  {% endfor %}
+
+  {% if data %}
+    {% if include.form %}
+      {% capture add %}<button popovertarget='add-row-popover'>ADD ROW</button>
+      <div id='add-row-popover' popover>
+        <h2>{{ title }}</h2>
+        {% include form.html form=include.form csv=include.csv popover=true %}
+      </div>{% endcapture %}
+    {% endif %}
+
+    {% comment %}
+    Start assemble
+    {% endcomment %}
+    {% capture tab %}{{ fieldset_open }}{{ head }}{{ rows }}
+    </tbody>
+  </table>{{ add }}</fieldset>{% endcapture %}
+  {% else %}
+    {% comment %} No data {% endcomment %}
+    {% capture warning %}Missing csv `{{ include.csv }}` in `_includes/view.html`{% endcapture %}
+  {% endif %}
+
+{% endcapture %}{% assign Workspace = '' %}{{ warning }}{{ tab }}

@@ -2,3 +2,16 @@
   <a href="#" class='no-token prevent' popovertarget="token-popover">Token store</a>
   <a href="#" class='token prevent fg-grey' onclick="token_erase()">Token erase</a>
 </nav>
+<div popover id='token-popover'>
+  <form class='prevent'>
+    <div>
+      <div>
+        <label for="token-value">Personal token</label>
+        <input type="text" id='token-value' autocomplete='off' required>
+      </div>
+      <div>
+        <input type="submit" value='Store'>
+      </div>
+    </div>
+  </form>
+</div>

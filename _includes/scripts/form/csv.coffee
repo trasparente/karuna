@@ -6,10 +6,10 @@ $('form[data-csv]').on 'submit', ->
   header = serialized.map((i) -> i.name).join ','
   row = serialized.map((i) -> i.value).join ','
   file = [header, row].join '\n'
-  csvFile csv_url, file, header, row
+  appendRow csv_url, file, header, row
   return
 
-csvFile = (file_url, file, header, row) -> $.get
+appendRow = (file_url, file, header, row) -> $.get
   url: contents_url file_url
   # headers: { 'Authorization': "token #{ token }" }
   # arguments: Object, 'error', 'Not Found'
@@ -20,7 +20,7 @@ csvFile = (file_url, file, header, row) -> $.get
   success: (data) ->
     # Decode old file and split
     # Boolean remove empty elements
-    csv_array = Base64.decode data.content
+    csv_array = atob data.content
       .split '\n'
       .filter Boolean
     # Update old head

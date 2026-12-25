@@ -24,7 +24,7 @@
   {% capture fieldset_open %}<fieldset><legend>{{ title }}</legend>{% endcapture %}
   {% capture form_open %}<form class='{{ 'prevent reset ' | append: include.class | strip }}' id='{{ form_id }}'{% if csv %} data-csv='{{ csv }}'{% endif %}>{% endcapture %}
   {% capture div_main %}<div>{% endcapture %}
-  {% capture output %}{{ fieldset_open }}{{ form_open }}{{ div_main }}{% endcapture %}
+  {% capture output %}{% unless include.popover %}{{ fieldset_open }}{% endunless %}{{ form_open }}{{ div_main }}{% endcapture %}
   {% comment %}
     LOOP
   {% endcomment %}
@@ -39,9 +39,9 @@
       {% capture output %}{{ output }}
       {{ div }}{% endcapture %}
   {% endif %}{% endfor %}
-  {% if form_id == 'create-form' %}{% capture output %}{{ output }}{% include form/file_url.html %}{% endcapture %}{% endif %}
   {% capture buttons %}{% include form/buttons.html %}{% endcapture %}
   {% if form_id == 'create-form' %}
+    {% capture output %}{{ output }}{% include form/file_url.html %}{% endcapture %}
     {% capture panel %}
     <!-- Panel -->
     <div>
@@ -54,6 +54,6 @@
     </div>{% endcapture %}
     {% capture popover %}{% include form/add-field.html %}{% endcapture %}
   {% endif %}
-  {% capture output %}{{ output }}{{ buttons }}</div>{{ panel }}</form></fieldset>{{ popover }}{% endcapture %}
+  {% capture output %}{{ output }}{{ buttons }}</div>{{ panel }}</form>{% unless include.popover %}</fieldset>{% endunless %}{{ popover }}{% endcapture %}
   {% endif %}
 {% endcapture %}{% assign Workspace = '' %}{{ warning | markdownify }}{{ output }}

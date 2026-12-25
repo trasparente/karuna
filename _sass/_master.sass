@@ -86,7 +86,8 @@ form
   &:not(.file-found) .file-found
     display: none
 table
-  border-spacing: 0
+  border-spacing: 1px 0
+  margin: 1em 0
   th
     font-weight: normal
     font-style: italic
@@ -95,6 +96,12 @@ table
     padding: .3em .4em
   td
     @extend .fg-grey
+caption
+  @extend .fg-grey
+  caption-side: bottom
+  font-style: italic
+  margin-top: .5em
+  font-size: small
 blockquote
   @extend .border
   display: inline-block

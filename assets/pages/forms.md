@@ -11,3 +11,4 @@ order: 2
 {% include form/create.html %}
 {% include form.html form=site.data.forms.practice csv='tables/practice' %}
 {% include form.html form=site.data.forms.serie csv='tables/serie' %}
+{% include view.html form=site.data.forms.serie csv='tables/serie' popover=true %}
